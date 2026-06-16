@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLC Communication Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🏭 PLC Communication Dashboard</h1>
+            <p class="subtitle">Real-time Monitoring System</p>
+        </header>
+
+        <!-- Statistics -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3>Total PLCs</h3>
+                <p class="stat-value" id="totalPLCs">0</p>
+            </div>
+            <div class="stat-card online">
+                <h3>Online</h3>
+                <p class="stat-value" id="onlineCount">0</p>
+            </div>
+            <div class="stat-card offline">
+                <h3>Offline</h3>
+                <p class="stat-value" id="offlineCount">0</p>
+            </div>
+            <div class="stat-card error">
+                <h3>Total Errors</h3>
+                <p class="stat-value" id="totalErrors">0</p>
+            </div>
+        </div>
+
+        <!-- PLC Grid -->
+        <div class="plc-grid" id="plcGrid">
+            <!-- PLC cards will be inserted here -->
+        </div>
+
+        <!-- Last Update -->
+        <div class="footer">
+            <p>Last updated: <span id="lastUpdate">--:--:--</span></p>
+            <p id="connectionStatus" class="status-indicator">● Connected</p>
+        </div>
+    </div>
+
+    <!-- PLC Card Template -->
+    <template id="plcCardTemplate">
+        <div class="plc-card">
+            <div class="plc-header">
+                <h2 id="plcName"></h2>
+                <span class="status-badge" id="statusBadge"></span>
+            </div>
+            
+            <div class="plc-body">
+                <div class="parameter-row">
+                    <span class="parameter-label">Temperature</span>
+                    <span class="parameter-value" id="temperature"></span>
+                    <span class="unit">°C</span>
+                </div>
+                <div class="parameter-row">
+                    <span class="parameter-label">Pressure</span>
+                    <span class="parameter-value" id="pressure"></span>
+                    <span class="unit">hPa</span>
+                </div>
+                <div class="parameter-row">
+                    <span class="parameter-label">Humidity</span>
+                    <span class="parameter-value" id="humidity"></span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="parameter-row">
+                    <span class="parameter-label">Flow Rate</span>
+                    <span class="parameter-value" id="flowRate"></span>
+                    <span class="unit">L/min</span>
+                </div>
+                <div class="parameter-row">
+                    <span class="parameter-label">Motor Speed</span>
+                    <span class="parameter-value" id="motorSpeed"></span>
+                    <span class="unit">RPM</span>
+                </div>
+                <div class="parameter-row">
+                    <span class="parameter-label">Valve Position</span>
+                    <span class="parameter-value" id="valvePosition"></span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="parameter-row error">
+                    <span class="parameter-label">Errors</span>
+                    <span class="parameter-value" id="errors"></span>
+                </div>
+            </div>
+            
+            <div class="plc-footer">
+                <small id="lastUpdate"></small>
+            </div>
+        </div>
+    </template>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
